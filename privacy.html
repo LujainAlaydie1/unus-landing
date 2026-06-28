@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية — آنس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #141210;
+      --surface:  #1f1b18;
+      --card:     #2a2420;
+      --border:   rgba(255,255,255,0.07);
+      --accent:   #c8956a;
+      --accent-glow: rgba(200,149,106,0.15);
+      --text:     #f2ede8;
+      --text-sub: rgba(242,237,232,0.55);
+      --text-dim: rgba(242,237,232,0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(20,18,16,0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 8px; }
+    .logo-icon { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .logo-wordmark { height: 18px; width: auto; object-fit: contain; }
+    .back-link { font-size: 14px; color: var(--text-sub); transition: color .2s; }
+    .back-link:hover { color: var(--text); text-decoration: none; }
+
+    .page-wrap { max-width: 900px; margin: 0 auto; padding: 64px 24px 100px; }
+
+    .page-header { margin-bottom: 56px; border-bottom: 1px solid var(--border); padding-bottom: 32px; }
+    .page-header .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid rgba(200,149,106,0.2);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .page-header h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -.02em; margin-bottom: 12px; }
+    .page-header .meta { font-size: 14px; color: var(--text-dim); }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 52px;
+    }
+    .toc h3 { font-size: 14px; font-weight: 700; color: var(--text-sub); letter-spacing: .05em; margin-bottom: 14px; text-transform: uppercase; }
+    .toc ol { padding-right: 20px; }
+    .toc li { font-size: 15px; margin-bottom: 8px; }
+    .toc a { color: var(--text-sub); }
+    .toc a:hover { color: var(--text); text-decoration: none; }
+
+    .section { margin-bottom: 52px; }
+    .section h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 80px;
+    }
+    .section h3 { font-size: 17px; font-weight: 700; margin: 24px 0 10px; color: var(--accent); }
+    .section p  { font-size: 15px; color: var(--text-sub); margin-bottom: 14px; line-height: 1.8; }
+    .section ul, .section ol { padding-right: 22px; margin-bottom: 14px; }
+    .section li { font-size: 15px; color: var(--text-sub); margin-bottom: 8px; line-height: 1.75; }
+
+    .highlight-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 12px;
+    }
+    .contact-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+    .contact-row { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text-sub); margin-bottom: 10px; }
+    .contact-icon { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    footer a { color: var(--text-sub); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <img src="appicon.jpg" alt="آنس" class="logo-icon" />
+        <img src="logo.png" alt="آنس" class="logo-wordmark" />
+      </a>
+      <a href="index.html" class="back-link">← العودة للرئيسية</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="page-header">
+      <div class="tag">قانوني</div>
+      <h1>سياسة الخصوصية</h1>
+      <p class="meta">آخر تحديث: يونيو 2026 · سارية المفعول عند الإطلاق</p>
+    </div>
+
+    <div class="toc">
+      <h3>محتويات السياسة</h3>
+      <ol>
+        <li><a href="#intro">مقدمة</a></li>
+        <li><a href="#data-we-collect">البيانات التي نجمعها</a></li>
+        <li><a href="#how-we-use">كيف نستخدم بياناتك</a></li>
+        <li><a href="#sharing">مشاركة البيانات مع أطراف أخرى</a></li>
+        <li><a href="#location">بيانات الموقع الجغرافي</a></li>
+        <li><a href="#retention">مدة الاحتفاظ بالبيانات</a></li>
+        <li><a href="#rights">حقوقك</a></li>
+        <li><a href="#security">أمان البيانات</a></li>
+        <li><a href="#children">خصوصية الأطفال</a></li>
+        <li><a href="#changes">تعديلات السياسة</a></li>
+        <li><a href="#contact">التواصل معنا</a></li>
+      </ol>
+    </div>
+
+    <div class="section" id="intro">
+      <h2>١. مقدمة</h2>
+      <p>مرحباً بك في تطبيق <strong>آنس</strong>، المنصة التي تتيح لك ممارسة الأنشطة مع أشخاص جدد يشاركونك نفس الاهتمامات — دون الحاجة لانتظار أصحابك. يُشغَّل التطبيق من قِبل شركة <strong>LSquared</strong> ومتاح حصرياً على iPhone.</p>
+      <p>نحن نؤمن بحقك في الخصوصية وحمايتها. توضح هذه الوثيقة كيفية جمعنا للمعلومات واستخدامها وحمايتها عند استخدامك لتطبيق آنس على iPhone.</p>
+      <div class="highlight-box">
+        باستخدامك للتطبيق، فأنت توافق على الشروط الواردة في هذه السياسة. إن لم توافق على أي بند منها، يُرجى التوقف عن استخدام التطبيق.
+      </div>
+    </div>
+
+    <div class="section" id="data-we-collect">
+      <h2>٢. البيانات التي نجمعها</h2>
+
+      <h3>أ) بيانات الحساب</h3>
+      <ul>
+        <li>الاسم الكامل أو اسم المستخدم</li>
+        <li>عنوان البريد الإلكتروني ورقم الجوال</li>
+        <li>تاريخ الميلاد والجنس (لتخصيص نتائج البحث وضمان توافق الفعاليات)</li>
+        <li>الصورة الشخصية (اختياري)</li>
+      </ul>
+
+      <h3>ب) بيانات الفعاليات والحجوزات</h3>
+      <ul>
+        <li>الفعاليات التي أنشأتها أو انضممت إليها</li>
+        <li>سجل الحجوزات والمدفوعات المتعلقة بالملاعب والأماكن</li>
+        <li>التفضيلات الرياضية والاهتمامات التي تحددها</li>
+      </ul>
+
+      <h3>ج) بيانات الموقع الجغرافي</h3>
+      <ul>
+        <li>موقعك التقريبي لعرض الفعاليات والملاعب القريبة منك</li>
+        <li>لا نتتبع موقعك بشكل مستمر في الخلفية — يُطلب الإذن فقط عند الحاجة</li>
+      </ul>
+
+      <h3>د) بيانات الاستخدام</h3>
+      <ul>
+        <li>سجلات تفاعلاتك داخل التطبيق (البحث، عمليات النقر، مدة الجلسة)</li>
+        <li>معلومات الجهاز: نوع الجهاز، نظام التشغيل، معرّف الجهاز</li>
+        <li>بيانات الأداء والأخطاء التقنية (لتحسين جودة التطبيق)</li>
+      </ul>
+
+      <h3>هـ) بيانات التواصل</h3>
+      <ul>
+        <li>رسائل الشات داخل الفعاليات بين المشاركين</li>
+        <li>مراسلاتك مع فريق الدعم الفني</li>
+      </ul>
+    </div>
+
+    <div class="section" id="how-we-use">
+      <h2>٣. كيف نستخدم بياناتك</h2>
+      <p>نستخدم البيانات التي نجمعها لأغراض محددة هي:</p>
+      <ul>
+        <li>تفعيل حسابك وتشغيل الخدمات الأساسية للتطبيق</li>
+        <li>عرض الفعاليات والملاعب المناسبة لموقعك واهتماماتك</li>
+        <li>إتمام عمليات الحجز والدفع وإرسال التأكيدات</li>
+        <li>إرسال الإشعارات المتعلقة بالفعاليات (قبول الحجز، رسائل المشاركين، التذكيرات)</li>
+        <li>تحسين أداء التطبيق وتطوير ميزاته الجديدة</li>
+        <li>منع الاحتيال والحفاظ على أمان المنصة</li>
+        <li>الامتثال للمتطلبات القانونية والتنظيمية في المملكة العربية السعودية</li>
+      </ul>
+      <div class="highlight-box">
+        لن نستخدم بياناتك في الإعلانات المستهدفة من أطراف ثالثة، ولن نبيع بياناتك الشخصية لأي جهة.
+      </div>
+    </div>
+
+    <div class="section" id="sharing">
+      <h2>٤. مشاركة البيانات مع أطراف أخرى</h2>
+      <p>لا نشارك بياناتك الشخصية مع أطراف خارجية إلا في الحالات التالية:</p>
+
+      <h3>أ) مزودو الخدمات التقنية</h3>
+      <p>نستخدم خدمات <strong>Google Firebase</strong> للبنية التحتية لقواعد البيانات والمصادقة والإشعارات. تخضع بياناتك لسياسة خصوصية Google وشروط خدمة Firebase.</p>
+
+      <h3>ب) أصحاب الأماكن والشركاء</h3>
+      <p>عند حجز مكان مُعتمد، نشارك مع صاحبه المعلومات الضرورية لتأكيد الحجز فقط (اسمك، وقت الحجز، عدد المشاركين). لا يحق لهم استخدام هذه المعلومات لأغراض أخرى.</p>
+
+      <h3>ج) المشاركين في الفعالية</h3>
+      <p>يرى المستخدمون المنضمون للفعالية نفسها معلوماتك الأساسية (اسمك وصورتك المعروضة).</p>
+
+      <h3>د) المتطلبات القانونية</h3>
+      <p>قد نفصح عن بياناتك إن طُلب منا ذلك بموجب حكم قضائي أو أوامر الجهات الرقابية في المملكة العربية السعودية.</p>
+    </div>
+
+    <div class="section" id="location">
+      <h2>٥. بيانات الموقع الجغرافي</h2>
+      <p>يستخدم آنس موقعك الجغرافي للأغراض التالية:</p>
+      <ul>
+        <li>حساب المسافة بينك وبين الفعاليات والملاعب لعرضها مرتبة حسب القرب</li>
+        <li>إطلاع المشاركين في الفعالية بأنك وصلت عبر ميزة "وصلت" دون مشاركة موقعك الدقيق</li>
+      </ul>
+      <div class="highlight-box">
+        لا يتتبع التطبيق موقعك في الخلفية. يُطلب إذن الموقع فقط عند استخدام الميزات التي تستلزمه. يمكنك سحب الإذن في أي وقت من إعدادات جهازك.
+      </div>
+    </div>
+
+    <div class="section" id="retention">
+      <h2>٦. مدة الاحتفاظ بالبيانات</h2>
+      <p>نحتفظ ببياناتك طالما حسابك نشطاً أو حسب ما تقتضيه تقديم الخدمة. عند حذف حسابك:</p>
+      <ul>
+        <li>تُحذف بياناتك الشخصية خلال <strong>30 يوماً</strong> من تاريخ الطلب</li>
+        <li>تُحتفظ بعض البيانات المالية وسجلات الحجوزات لمدة تصل إلى <strong>5 سنوات</strong> للامتثال لمتطلبات هيئة الزكاة والضريبة والجمارك</li>
+        <li>رسائل الشات في الفعاليات المكتملة تُحذف فور إغلاق الفعالية</li>
+      </ul>
+    </div>
+
+    <div class="section" id="rights">
+      <h2>٧. حقوقك</h2>
+      <p>يحق لك في أي وقت:</p>
+      <ul>
+        <li><strong>الاطلاع على بياناتك:</strong> طلب نسخة من المعلومات التي نحتفظ بها عنك</li>
+        <li><strong>تصحيح البيانات:</strong> تعديل أي معلومات غير دقيقة مباشرة من إعدادات الحساب</li>
+        <li><strong>حذف الحساب:</strong> حذف حسابك وبياناتك من داخل التطبيق أو بالتواصل معنا</li>
+        <li><strong>سحب الموافقة:</strong> إلغاء أذونات الموقع أو الإشعارات من إعدادات جهازك</li>
+        <li><strong>الاعتراض:</strong> الاعتراض على أي معالجة معينة لبياناتك</li>
+      </ul>
+      <p>لممارسة أي من هذه الحقوق، تواصل معنا عبر: <a href="mailto:contact@lsquared.sa">contact@lsquared.sa</a></p>
+    </div>
+
+    <div class="section" id="security">
+      <h2>٨. أمان البيانات</h2>
+      <p>نتخذ إجراءات تقنية وتنظيمية لحماية بياناتك، تشمل:</p>
+      <ul>
+        <li>تشفير البيانات أثناء النقل (HTTPS/TLS) وأثناء التخزين</li>
+        <li>المصادقة متعددة العوامل لحسابات الإدارة</li>
+        <li>صلاحيات وصول محدودة بمبدأ "أدنى الامتيازات"</li>
+        <li>مراقبة مستمرة للاكتشاف المبكر للاختراقات الأمنية</li>
+      </ul>
+      <p>مع ذلك، لا توجد طريقة نقل عبر الإنترنت أو تخزين إلكتروني آمنة بنسبة 100%. نبذل قصارى جهدنا لحماية معلوماتك ولكن لا يمكننا ضمان الأمان المطلق.</p>
+    </div>
+
+    <div class="section" id="children">
+      <h2>٩. خصوصية الأطفال</h2>
+      <p>تطبيق آنس مخصص للمستخدمين الذين أتموا <strong>13 عاماً</strong> على الأقل. لا نجمع عمداً بيانات من الأطفال دون هذا السن. إن اكتشفنا جمع مثل هذه البيانات عن طريق الخطأ، سنحذفها فوراً. إن كنت ولياً للأمر وتعتقد أن طفلك قدّم لنا بيانات، يُرجى التواصل معنا على الفور.</p>
+    </div>
+
+    <div class="section" id="changes">
+      <h2>١٠. تعديلات السياسة</h2>
+      <p>قد نُحدّث سياسة الخصوصية هذه من وقت لآخر. عند إجراء تغييرات جوهرية سنخطرك من خلال:</p>
+      <ul>
+        <li>إشعار داخل التطبيق</li>
+        <li>رسالة بريد إلكتروني إلى عنوانك المسجل</li>
+        <li>تحديث تاريخ "آخر تحديث" في أعلى هذه الصفحة</li>
+      </ul>
+      <p>استمرارك في استخدام التطبيق بعد نشر التعديلات يُعدّ موافقةً على السياسة المعدّلة.</p>
+    </div>
+
+    <div class="section" id="contact">
+      <h2>١١. التواصل معنا</h2>
+      <p>إن كان لديك أي استفسار حول هذه السياسة أو أردت ممارسة أي من حقوقك، تواصل مع فريق LSquared:</p>
+      <div class="contact-card">
+        <h4>فريق الخصوصية — LSquared</h4>
+        <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:contact@lsquared.sa">contact@lsquared.sa</a></div>
+        <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.lsquared.sa" target="_blank" rel="noopener">www.lsquared.sa</a></div>
+        <div class="contact-row"><span class="contact-icon">𝕏</span><a href="https://twitter.com/lsquared_sa" target="_blank" rel="noopener">@lsquared_sa</a></div>
+        <div class="contact-row"><span class="contact-icon">📸</span><a href="https://www.instagram.com/lsquared.sa/" target="_blank" rel="noopener">@lsquared.sa</a></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;"><img src="appicon.jpg" style="width:18px;height:18px;border-radius:5px;object-fit:cover;" alt="آنس"/></a> آنس · <a href="https://www.lsquared.sa" target="_blank" rel="noopener">LSquared</a> · جميع الحقوق محفوظة &nbsp;|&nbsp; <a href="index.html">الرئيسية</a> &nbsp;|&nbsp; <a href="terms.html">شروط الاستخدام</a></p>
+  </footer>
+</body>
+</html>

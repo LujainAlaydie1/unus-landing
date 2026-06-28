@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آنس — اجمع من تحب حول ما تحب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:          #141210;
+      --surface:     #1f1b18;
+      --card:        #2a2420;
+      --card-alt:    #332e29;
+      --border:      rgba(255,255,255,0.07);
+      --accent:      #c8956a;
+      --accent-dim:  #a0704a;
+      --accent-glow: rgba(200,149,106,0.18);
+      --text:        #f2ede8;
+      --text-sub:    rgba(242,237,232,0.55);
+      --text-dim:    rgba(242,237,232,0.35);
+      --radius-sm:   12px;
+      --radius-md:   20px;
+      --radius-lg:   32px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid rgba(200,149,106,0.25);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      border-radius: 100px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(200,149,106,0.35);
+    }
+    .btn-primary:hover { background: #d4a57a; box-shadow: 0 12px 40px rgba(200,149,106,0.45); }
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--card-alt); }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(20,18,16,0.80);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .logo-wordmark {
+      height: 22px;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--text-sub); transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { font-size: 14px; padding: 10px 22px; }
+
+    /* Hero app icon showcase */
+    .hero-app-icon {
+      width: 88px; height: 88px;
+      border-radius: 22px;
+      object-fit: cover;
+      box-shadow: 0 12px 48px rgba(200,149,106,0.35), 0 0 0 1px rgba(255,255,255,0.08);
+      margin: 0 auto 32px;
+      display: block;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 160px 0 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 600px;
+      background: radial-gradient(ellipse at center top, rgba(200,149,106,0.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 76px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      max-width: 820px;
+      margin: 0 auto 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--text-sub);
+      max-width: 560px;
+      margin: 0 auto 44px;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 80px;
+    }
+
+    /* Coming soon App Store badge */
+    .appstore-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid rgba(200,149,106,0.3);
+      border-radius: var(--radius-sm);
+      padding: 14px 24px;
+      position: relative;
+    }
+    .appstore-icon { font-size: 30px; }
+    .appstore-text-col { text-align: right; }
+    .appstore-soon-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .appstore-name { font-size: 17px; font-weight: 800; }
+
+    /* Phone mockup */
+    .phone-frame {
+      width: 280px;
+      height: 560px;
+      background: var(--card);
+      border-radius: 44px;
+      border: 1.5px solid rgba(255,255,255,0.1);
+      box-shadow:
+        0 0 0 8px rgba(255,255,255,0.03),
+        0 40px 120px rgba(0,0,0,0.6),
+        0 0 80px rgba(200,149,106,0.08);
+      overflow: hidden;
+      margin: 0 auto;
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-16px); }
+    }
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .phone-content { padding: 16px 16px 0; }
+    .phone-greeting { font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+    .phone-filter { display: flex; gap: 8px; margin-bottom: 16px; overflow: hidden; }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      background: var(--card-alt);
+      color: var(--text-sub);
+    }
+    .pill.active { background: var(--accent); color: #fff; }
+    .phone-cards { display: flex; flex-direction: column; gap: 10px; }
+    .phone-card {
+      background: var(--card-alt);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+    }
+    .pc-info { padding: 12px; flex: 1; }
+    .pc-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .pc-row {
+      font-size: 10px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 3px;
+    }
+    .pc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .pc-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .pc-price { font-size: 11px; font-weight: 700; color: var(--accent); }
+    .pc-join {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 12px;
+      background: var(--text);
+      color: var(--bg);
+      border-radius: 100px;
+    }
+    .pc-img {
+      width: 80px;
+      flex-shrink: 0;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    /* ── Coming Soon bar ── */
+    .coming-soon-bar {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--card) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .coming-soon-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 24px;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .cs-text h3 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .cs-text p { font-size: 15px; color: var(--text-sub); }
+    .cs-badge {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card-alt);
+      border: 1px solid rgba(200,149,106,0.25);
+      border-radius: var(--radius-md);
+      padding: 16px 24px;
+    }
+    .cs-badge-icon { font-size: 36px; }
+    .cs-badge-text-col { text-align: right; }
+    .cs-badge-soon {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .cs-badge-platform { font-size: 18px; font-weight: 800; }
+    .cs-badge-sub { font-size: 12px; color: var(--text-sub); }
+
+    /* ── Section shared ── */
+    section { padding: 100px 0; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-header h2 {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 900;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-header p { font-size: 17px; color: var(--text-sub); max-width: 520px; margin: 0 auto; }
+
+    /* ── Activities ── */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .activity-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 16px;
+      text-align: center;
+      transition: border-color .25s, transform .25s, background .25s;
+    }
+    .activity-card:hover {
+      border-color: rgba(200,149,106,0.4);
+      background: var(--card);
+      transform: translateY(-4px);
+    }
+    .activity-icon { font-size: 34px; margin-bottom: 12px; display: block; }
+    .activity-name { font-size: 14px; font-weight: 700; }
+    .activity-cat  { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+
+    /* ── Features ── */
+    .features { background: var(--surface); }
+    .feature-row {
+      display: flex;
+      align-items: center;
+      gap: 72px;
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .feature-row:last-child { border-bottom: none; }
+    .feature-row.reverse { flex-direction: row-reverse; }
+    .feature-text { flex: 1; }
+    .feature-text h3 {
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+    .feature-text p { font-size: 16px; color: var(--text-sub); line-height: 1.75; margin-bottom: 28px; }
+    .feature-points { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .feature-points li { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
+    .fp-check {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      border: 1px solid rgba(200,149,106,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .feature-visual { flex: 1; max-width: 460px; }
+    .feature-card-demo {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    }
+    .booking-demo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .booking-demo-title { font-size: 18px; font-weight: 800; }
+    .status-badge { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 100px; }
+    .status-confirmed { background: rgba(52,199,89,0.15); color: #34c759; }
+    .status-pending   { background: rgba(255,159,10,0.15); color: #ff9f0a; }
+    .booking-info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .booking-info-row:last-of-type { border-bottom: none; margin-bottom: 20px; }
+    .bi-icon { color: var(--accent); font-size: 16px; width: 20px; text-align: center; }
+    .pricing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-alt);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .pricing-label { font-size: 14px; color: var(--text-sub); }
+    .pricing-value { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .notif-card {
+      background: var(--card-alt);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1px solid rgba(52,199,89,0.2);
+      margin-bottom: 12px;
+    }
+    .notif-icon-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .notif-circle {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(52,199,89,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .notif-title { font-size: 16px; font-weight: 700; }
+    .notif-sub   { font-size: 13px; color: var(--text-sub); }
+    .notif-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .notif-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .notif-btn.primary { background: var(--accent); color: #fff; }
+    .notif-btn.ghost   { background: var(--card); color: var(--text-sub); border: 1px solid var(--border); }
+
+    /* ── Steps ── */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      transition: border-color .25s, transform .25s;
+    }
+    .step-card:hover { border-color: rgba(200,149,106,0.35); transform: translateY(-4px); }
+    .step-num {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(200,149,106,0.3);
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .step-card h4 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .step-card p  { font-size: 14px; color: var(--text-sub); line-height: 1.7; }
+
+    /* ── CTA / Download ── */
+    .cta-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .cta-inner {
+      text-align: center;
+      padding: 100px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 500px;
+      background: radial-gradient(ellipse, rgba(200,149,106,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner h2 {
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 900;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+    .cta-inner p { font-size: 18px; color: var(--text-sub); max-width: 500px; margin: 0 auto 44px; }
+    .cta-store-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--card);
+      border: 1px solid rgba(200,149,106,0.3);
+      border-radius: var(--radius-md);
+      padding: 20px 32px;
+      position: relative;
+    }
+    .cta-store-icon { font-size: 44px; }
+    .cta-store-info { text-align: right; }
+    .cta-soon-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: #fff;
+      background: var(--accent);
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 6px;
+    }
+    .cta-store-name { font-size: 22px; font-weight: 900; }
+    .cta-store-sub  { font-size: 13px; color: var(--text-sub); margin-top: 2px; }
+
+    /* ── Footer ── */
+    footer { padding: 60px 0 40px; }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 48px;
+      flex-wrap: wrap;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--text-sub);
+      max-width: 260px;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+    .footer-col h5 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-dim);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a  { font-size: 14px; color: var(--text-sub); transition: color .2s; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-bottom p { font-size: 13px; color: var(--text-dim); }
+    .social-links { display: flex; gap: 10px; }
+    .social-link {
+      width: 38px; height: 38px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: background .2s, border-color .2s, transform .2s;
+      color: var(--text-sub);
+    }
+    .social-link:hover { background: var(--card); border-color: rgba(200,149,106,0.3); transform: translateY(-2px); color: var(--text); }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-children > * {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .reveal-children.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:.05s; }
+    .reveal-children.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:.12s; }
+    .reveal-children.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:.19s; }
+    .reveal-children.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:.26s; }
+    .reveal-children.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:.33s; }
+    .reveal-children.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:.40s; }
+    .reveal-children.visible > *:nth-child(7) { opacity:1; transform:none; transition-delay:.47s; }
+    .reveal-children.visible > *:nth-child(8) { opacity:1; transform:none; transition-delay:.54s; }
+    .reveal-children.visible > *:nth-child(9) { opacity:1; transform:none; transition-delay:.61s; }
+
+    /* ── Forms ── */
+    .form-section { padding: 100px 0; }
+    .form-section.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .form-grid.full { grid-template-columns: 1fr; }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      letter-spacing: .03em;
+    }
+    .field-label span { color: var(--accent); }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      direction: rtl;
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: var(--text-dim); }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: rgba(200,149,106,0.5);
+      box-shadow: 0 0 0 3px rgba(200,149,106,0.08);
+    }
+    .form-select {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c8956a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 14px center;
+      padding-left: 38px;
+    }
+    .form-textarea { resize: vertical; min-height: 110px; line-height: 1.65; }
+
+    .form-field { display: flex; flex-direction: column; }
+
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 6px 24px rgba(200,149,106,0.3);
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: #d4a57a; transform: translateY(-1px); box-shadow: 0 10px 32px rgba(200,149,106,0.4); }
+    .form-submit:active { transform: translateY(0); }
+    .form-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+    /* Waitlist inline form */
+    .waitlist-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .waitlist-form {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .waitlist-form .form-input { flex: 1; }
+    .waitlist-submit {
+      padding: 13px 28px;
+      border-radius: var(--radius-sm);
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      white-space: nowrap;
+      transition: background .2s, transform .2s;
+      box-shadow: 0 6px 24px rgba(200,149,106,0.3);
+      flex-shrink: 0;
+    }
+    .waitlist-submit:hover { background: #d4a57a; transform: translateY(-1px); }
+    .waitlist-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+    .success-msg {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(52,199,89,0.1);
+      border: 1px solid rgba(52,199,89,0.25);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #34c759;
+      margin-top: 16px;
+    }
+    .success-msg.show { display: flex; }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .feature-row, .feature-row.reverse { flex-direction: column; gap: 40px; }
+      .feature-visual { max-width: 100%; }
+      .nav-links { display: none; }
+      .coming-soon-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 130px 0 80px; }
+      .phone-frame { width: 240px; height: 480px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <img src="appicon.jpg" alt="آنس" class="logo-icon" />
+        <img src="logo.png" alt="آنس" class="logo-wordmark" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#activities">الأنشطة</a></li>
+        <li><a href="#features">المميزات</a></li>
+        <li><a href="#waitlist">قائمة الانتظار</a></li>
+        <li><a href="#partners">للشركاء</a></li>
+      </ul>
+      <a href="#download" class="btn btn-primary nav-cta">قريباً على iPhone</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <img src="appicon.jpg" alt="آنس" class="hero-app-icon reveal" />
+
+      <div class="tag reveal">✦ &nbsp;قريباً على iPhone</div>
+
+      <h1 class="reveal">
+        لا تنتظر أحداً —<br />
+        ابدأ <em>الآن</em>
+      </h1>
+
+      <p class="reveal">
+        آنس يصلك بأشخاص يشاركونك نفس الاهتمام. أنشئ نشاطاً أو انضم لفعالية — بدون ما تحتاج تنتظر أصحابك.
+      </p>
+
+      <div class="hero-actions reveal">
+        <div class="appstore-soon">
+          <span class="appstore-icon">🍎</span>
+          <div class="appstore-text-col">
+            <div class="appstore-soon-label">قريباً</div>
+            <div class="appstore-name">App Store</div>
+          </div>
+        </div>
+        <a href="#how" class="btn btn-ghost">كيف يعمل؟</a>
+      </div>
+
+      <!-- Phone -->
+      <div class="reveal">
+        <div class="phone-frame">
+          <div class="phone-status">
+            <span>9:41</span>
+            <span>●●● ᯤ 🔋</span>
+          </div>
+          <div class="phone-content">
+            <div class="phone-greeting">مرحبًا ليان 👋</div>
+            <div class="phone-filter">
+              <div class="pill active">الكل</div>
+              <div class="pill">تحدي ومنافسة</div>
+              <div class="pill">اجتماعي</div>
+              <div class="pill">تعليم</div>
+            </div>
+            <div class="phone-cards">
+              <div class="phone-card">
+                <div class="pc-info">
+                  <div class="pc-title">بادل 🏸</div>
+                  <div class="pc-row"><div class="pc-dot"></div>4 / 2 مشاركين</div>
+                  <div class="pc-row"><div class="pc-dot"></div>1.2 كم</div>
+                  <div class="pc-row"><div class="pc-dot"></div>بعد ساعتين</div>
+                </div>
+                <div class="pc-img">🏸</div>
+              </div>
+              <div class="pc-bottom">
+                <div class="pc-price">37.5 رس / شخص</div>
+                <div class="pc-join">انضم الآن</div>
+              </div>
+              <div class="phone-card">
+                <div class="pc-info">
+                  <div class="pc-title">ورشة رسم 🎨</div>
+                  <div class="pc-row"><div class="pc-dot"></div>8 / 3 مشاركين</div>
+                  <div class="pc-row"><div class="pc-dot"></div>2.1 كم</div>
+                  <div class="pc-row"><div class="pc-dot"></div>غداً 6م</div>
+                </div>
+                <div class="pc-img">🎨</div>
+              </div>
+              <div class="pc-bottom">
+                <div class="pc-price">45 رس / شخص</div>
+                <div class="pc-join">انضم الآن</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMING SOON BAR -->
+  <div class="coming-soon-bar">
+    <div class="container coming-soon-inner reveal">
+      <div class="cs-text">
+        <h3>التطبيق قيد الإطلاق 🚀</h3>
+        <p>آنس سيكون متاحاً قريباً حصرياً على iPhone. ترقّب الإطلاق الرسمي!</p>
+      </div>
+      <div class="cs-badge">
+        <span class="cs-badge-icon">🍎</span>
+        <div class="cs-badge-text-col">
+          <div class="cs-badge-soon">قريباً</div>
+          <div class="cs-badge-platform">App Store</div>
+          <div class="cs-badge-sub">حصرياً على iPhone</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES -->
+  <section id="activities">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag">الأنشطة</div>
+        <h2>شيء لكل واحد</h2>
+        <p>مهما كان اهتمامك، في آنس أشخاص آخرون يبحثون عن نفس الشيء — لا حاجة لتنتظر أصحابك.</p>
+      </div>
+      <div class="activities-grid reveal-children">
+        <div class="activity-card">
+          <span class="activity-icon">🏸</span>
+          <div class="activity-name">بادل</div>
+          <div class="activity-cat">تحدي ومنافسة</div>
+        </div>
+        <div class="activity-card">
+          <span class="activity-icon">⚽</span>
+          <div class="activity-name">كرة قدم</div>
+          <div class="activity-cat">تحدي ومنافسة</div>
+        </div>
+        <div class="activity-card">
+          <span class="activity-icon">🎱</span>
+          <div class="activity-name">بلياردو</div>
+          <div class="activity-cat">اجتماعي</div>
+        </div>
+        <div class="activity-card">
+          <span class="activity-icon">🍽️</span>
+          <div class="activity-name">تجارب مطاعم</div>
+          <div class="activity-cat">اجتماعي</div>
+        </div>
+        <div class="activity-card">
+          <span class="activity-icon">☕</span>
+          <div class="activity-name">كافيهات</div>
+          <div class="activity-cat">اجتماعي</div>
+        </div>
+        <div class="activity-card">
+          <span class="activity-icon">📚</span>
+          <div class="activity-name">مذاكرة</div>
+          <div class="activity-cat">تعليم</div>
+        </div>
+        <div class="activity-card">
+          <span class="activity-icon">🗣️</span>
+          <div class="activity-name">لغات</div>
+          <div class="activity-cat">تعليم</div>
+        </div>
+        <div class="activity-card">
+          <span class="activity-icon">🎨</span>
+          <div class="activity-name">فنون وإبداع</div>
+          <div class="activity-cat">تعليم وإبداع</div>
+        </div>
+        <div class="activity-card">
+          <span class="activity-icon">🛠️</span>
+          <div class="activity-name">ورش العمل</div>
+          <div class="activity-cat">تعليم وإبداع</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag">المميزات</div>
+        <h2>افعل ما تحب —<br />مع أشخاص جدد</h2>
+      </div>
+
+      <div class="feature-row reveal">
+        <div class="feature-text">
+          <div class="tag">أنشئ وانضم</div>
+          <h3>لا تنتظر أحداً —<br />ابدأ وحدك</h3>
+          <p>أنشئ نشاطك، حدد الوقت والمكان والعدد — وسيجد آنس من يكمل معك. أو تصفّح الفعاليات القريبة وانضم لأشخاص يشاركونك نفس الاهتمام.</p>
+          <ul class="feature-points">
+            <li><div class="fp-check">✓</div> انشر نشاطاً وانتظر من ينضم إليك</li>
+            <li><div class="fp-check">✓</div> اكتشف فعاليات بالقرب منك الآن</li>
+            <li><div class="fp-check">✓</div> انضم أو غادر الفعالية في أي وقت</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="feature-card-demo">
+            <div class="booking-demo-header">
+              <div class="booking-demo-title">بادل 🏸</div>
+              <div class="status-badge status-confirmed">مؤكد ✓</div>
+            </div>
+            <div class="booking-info-row"><span class="bi-icon">📍</span><span>مركز السلام — 1.2 كم</span></div>
+            <div class="booking-info-row"><span class="bi-icon">🕗</span><span>الأحد، 15 يونيو — 7:00 م</span></div>
+            <div class="booking-info-row"><span class="bi-icon">👥</span><span>3 من 4 مشاركين</span></div>
+            <div class="pricing-row">
+              <span class="pricing-label">رسوم الحجز / شخص</span>
+              <span class="pricing-value">37.5 رس</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row reverse reveal">
+        <div class="feature-text">
+          <div class="tag">حجز الأماكن</div>
+          <h3>احجز المكان،<br />وانتظر التأكيد</h3>
+          <p>اختر من قائمة الأماكن المعتمدة — ملاعب، مراكز، أو فضاءات إبداعية — وأرسل طلب الحجز. سيصلك إشعار فور قبول المكان أو رفضه، وتدفع فقط بعد التأكيد.</p>
+          <ul class="feature-points">
+            <li><div class="fp-check">✓</div> أسعار مختلفة حسب الوقت واليوم</li>
+            <li><div class="fp-check">✓</div> الدفع مفتوح فقط بعد تأكيد المكان</li>
+            <li><div class="fp-check">✓</div> خيار حجز بديل عند الرفض</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="feature-card-demo">
+            <div class="notif-card">
+              <div class="notif-icon-row">
+                <div class="notif-circle">✅</div>
+                <div>
+                  <div class="notif-title">تم قبول الحجز!</div>
+                  <div class="notif-sub">مركز السلام — الأحد 7م</div>
+                </div>
+              </div>
+              <div class="notif-actions">
+                <div class="notif-btn primary">الدفع الآن</div>
+                <div class="notif-btn ghost">لاحقاً</div>
+              </div>
+            </div>
+            <div class="notif-card" style="border-color:rgba(255,159,10,0.2);">
+              <div class="notif-icon-row">
+                <div class="notif-circle" style="background:rgba(255,159,10,0.15);">⏳</div>
+                <div>
+                  <div class="notif-title">في انتظار التأكيد</div>
+                  <div class="notif-sub">فضاء النخيل — الاثنين 8م</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row reveal">
+        <div class="feature-text">
+          <div class="tag">تواصل وتنسيق</div>
+          <h3>تعرّف على الناس<br />قبل ما تلتقوا</h3>
+          <p>شات جماعي خاص لكل فعالية يخليك تتعرف على المشاركين قبل اللقاء، وتنسّق التفاصيل بسهولة — بدون ما تشارك رقمك أو موقعك.</p>
+          <ul class="feature-points">
+            <li><div class="fp-check">✓</div> شات جماعي مخصص لكل فعالية</li>
+            <li><div class="fp-check">✓</div> إشعار "وصلت" بدون مشاركة الموقع</li>
+            <li><div class="fp-check">✓</div> خصوصيتك محفوظة دائماً</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="feature-card-demo" style="padding:20px;">
+            <div style="font-size:13px;color:var(--text-dim);text-align:center;margin-bottom:16px;">محادثة — ورشة الرسم</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:10px;align-items:flex-end;">
+                <div style="width:32px;height:32px;border-radius:50%;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">س</div>
+                <div style="background:var(--card-alt);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:13px;max-width:200px;">هلا، وين الكل؟</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-end;justify-content:flex-end;">
+                <div style="background:var(--accent);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:13px;max-width:200px;color:#fff;">في الطريق، 5 دقائق 🙌</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-end;">
+                <div style="width:32px;height:32px;border-radius:50%;background:var(--card-alt);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">أ</div>
+                <div style="background:var(--card-alt);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:13px;max-width:200px;">أنا وصلت، عند المدخل ✅</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag">كيف يعمل</div>
+        <h2>من فكرة إلى فعالية<br />في دقائق</h2>
+        <p>لا تحتاج أصدقاء — آنس يوصلك بناس يشاركونك الاهتمام.</p>
+      </div>
+      <div class="steps-grid reveal-children">
+        <div class="step-card">
+          <div class="step-num">١</div>
+          <h4>اختر نشاطك</h4>
+          <p>أنشئ فعالية بنشاطك المفضل، أو تصفّح ما هو متاح قريباً وانضم لأشخاص جدد.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">٢</div>
+          <h4>احجز المكان</h4>
+          <p>اختر مكاناً معتمداً من القائمة، أرسل الطلب وانتظر التأكيد من صاحب المكان.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">٣</div>
+          <h4>تقاسم وتمتع</h4>
+          <p>بعد التأكيد، يدفع كل مشارك حصته بسهولة. انطلق واستمتع — آنس يرتب الباقي.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">٤</div>
+          <h4>تعرّف وتواصل</h4>
+          <p>شات جماعي داخل الفعالية يخليك تتعرف على المشاركين قبل اللقاء — وإشعار "وصلت" لما تحضر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section class="form-section" id="waitlist">
+    <div class="container">
+      <div class="section-header reveal waitlist-wrap">
+        <div class="tag">قائمة الانتظار</div>
+        <h2>كن أول من يحصل<br />على آنس</h2>
+        <p>سجّل بريدك وسنعلمك فور إطلاق التطبيق على iPhone — أنت أول من يعرف.</p>
+        <form class="waitlist-form" id="waitlistForm"
+              action="https://formspree.io/f/mdarzjdn"
+              method="POST">
+          <input type="hidden" name="_language" value="ar" />
+          <input type="hidden" name="_subject" value="طلب انضمام — قائمة انتظار آنس" />
+          <input
+            class="form-input"
+            type="email"
+            name="email"
+            placeholder="بريدك الإلكتروني"
+            required
+            autocomplete="email"
+          />
+          <button type="submit" class="waitlist-submit">سجّلني</button>
+        </form>
+        <div class="success-msg" id="waitlistSuccess">
+          ✅ &nbsp;تم التسجيل! سنعلمك فور الإطلاق 🎉
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS INTEREST -->
+  <section class="form-section alt" id="partners">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag">للأماكن والشركاء</div>
+        <h2>سجّل اهتمامك</h2>
+        <p>هل تملك مكاناً أو نشاطاً تجارياً؟ سجّل بياناتك وسيتواصل معك فريقنا قريباً.</p>
+      </div>
+      <div class="form-card reveal">
+        <form id="businessForm"
+              action="https://formspree.io/f/xqevbjla"
+              method="POST">
+          <input type="hidden" name="_language" value="ar" />
+          <input type="hidden" name="_subject" value="طلب شراكة — آنس" />
+          <input type="hidden" name="_cc" value="contact@lsquared.sa" />
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div class="form-field">
+              <label class="field-label" for="biz-name">الاسم <span>*</span></label>
+              <input class="form-input" type="text" id="biz-name" name="name"
+                     placeholder="اسمك الكريم" required autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="biz-type">نوع النشاط <span>*</span></label>
+              <select class="form-select" id="biz-type" name="business_type" required>
+                <option value="" disabled selected>اختر النوع</option>
+                <option value="ملعب رياضي">ملعب رياضي</option>
+                <option value="مركز نشاط">مركز نشاط</option>
+                <option value="كافيه أو مطعم">كافيه أو مطعم</option>
+                <option value="فضاء إبداعي أو ورش">فضاء إبداعي / ورش</option>
+                <option value="تعليم ولغات">تعليم ولغات</option>
+                <option value="نشاط آخر">نشاط آخر</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div class="form-field">
+              <label class="field-label" for="biz-email">البريد الإلكتروني <span>*</span></label>
+              <input class="form-input" type="email" id="biz-email" name="email"
+                     placeholder="example@company.com" required autocomplete="email" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="biz-phone">رقم الجوال <span>*</span></label>
+              <input class="form-input" type="tel" id="biz-phone" name="phone"
+                     placeholder="05XXXXXXXX" required autocomplete="tel"
+                     style="direction:ltr;text-align:right;" />
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-bottom:20px;">
+            <label class="field-label" for="biz-msg">رسالتك <span>*</span></label>
+            <textarea class="form-textarea" id="biz-msg" name="message"
+                      placeholder="أخبرنا عن نشاطك ولماذا تريد الانضمام لآنس…"
+                      required></textarea>
+          </div>
+
+          <button type="submit" class="form-submit" id="bizSubmitBtn">
+            أرسل الطلب ←
+          </button>
+        </form>
+        <div class="success-msg" id="businessSuccess">
+          ✅ &nbsp;وصلنا طلبك! سيتواصل معك فريقنا قريباً 🙌
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD CTA -->
+  <section class="cta-section" id="download">
+    <div class="cta-inner reveal">
+      <div class="tag">الإطلاق قريباً</div>
+      <h2>افعل ما تحب —<br />مع أشخاص جدد</h2>
+      <p>آنس قريباً على iPhone. لا تنتظر أصحابك — ابدأ الآن.</p>
+      <div class="cta-store-card">
+        <span class="cta-store-icon">🍎</span>
+        <div class="cta-store-info">
+          <span class="cta-soon-pill">قريباً</span>
+          <div class="cta-store-name">App Store</div>
+          <div class="cta-store-sub">حصرياً على iPhone</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="appicon.jpg" alt="آنس" class="logo-icon" />
+            <img src="logo.png" alt="آنس" class="logo-wordmark" />
+          </div>
+          <p>افعل ما تحب مع أشخاص جدد — بدون ما تنتظر أحداً.<br/>منتج من <strong>LSquared</strong>.</p>
+        </div>
+        <div class="footer-col">
+          <h5>التطبيق</h5>
+          <ul>
+            <li><a href="#activities">الأنشطة</a></li>
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#how">كيف يعمل</a></li>
+            <li><a href="#waitlist">قائمة الانتظار</a></li>
+            <li><a href="#download">الإطلاق</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>للشركاء</h5>
+          <ul>
+            <li><a href="#partners">سجّل اهتمامك</a></li>
+            <li><a href="https://www.lsquared.sa" target="_blank" rel="noopener">LSquared الموقع الرسمي</a></li>
+            <li><a href="mailto:contact@lsquared.sa">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>القانوني</h5>
+          <ul>
+            <li><a href="privacy.html">سياسة الخصوصية</a></li>
+            <li><a href="terms.html">شروط الاستخدام</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 آنس · LSquared. جميع الحقوق محفوظة.</p>
+        <div class="social-links">
+          <a href="https://twitter.com/lsquared_sa" target="_blank" rel="noopener" class="social-link" title="X (Twitter)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/lsquared.sa/" target="_blank" rel="noopener" class="social-link" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@lsquared.sa" target="_blank" rel="noopener" class="social-link" title="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.07a8.16 8.16 0 004.77 1.52V7.14a4.85 4.85 0 01-1-.45z"/></svg>
+          </a>
+          <a href="https://www.lsquared.sa" target="_blank" rel="noopener" class="social-link" title="الموقع الرسمي">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal, .reveal-children').forEach(el => observer.observe(el));
+
+    // Generic AJAX form handler — stays on page, shows success message
+    function handleForm(formId, successId, submitBtnId) {
+      const form    = document.getElementById(formId);
+      const success = document.getElementById(successId);
+      const btn     = submitBtnId ? document.getElementById(submitBtnId) : form.querySelector('[type=submit]');
+      if (!form) return;
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = '...جاري الإرسال';
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (res.ok) {
+            form.style.display = 'none';
+            success.classList.add('show');
+          } else {
+            btn.disabled = false;
+            btn.textContent = btn.dataset.label || 'أرسل';
+            alert('حدث خطأ، يرجى المحاولة مرة أخرى.');
+          }
+        } catch {
+          btn.disabled = false;
+          alert('تعذّر الإرسال، تحقق من الاتصال بالإنترنت.');
+        }
+      });
+    }
+
+    handleForm('waitlistForm',  'waitlistSuccess');
+    handleForm('businessForm',  'businessSuccess', 'bizSubmitBtn');
+  </script>
+</body>
+</html>

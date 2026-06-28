@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شروط الاستخدام — آنس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #141210;
+      --surface:  #1f1b18;
+      --card:     #2a2420;
+      --border:   rgba(255,255,255,0.07);
+      --accent:   #c8956a;
+      --accent-glow: rgba(200,149,106,0.15);
+      --text:     #f2ede8;
+      --text-sub: rgba(242,237,232,0.55);
+      --text-dim: rgba(242,237,232,0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(20,18,16,0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 8px; }
+    .logo-icon { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .logo-wordmark { height: 18px; width: auto; object-fit: contain; }
+    .back-link { font-size: 14px; color: var(--text-sub); transition: color .2s; }
+    .back-link:hover { color: var(--text); text-decoration: none; }
+
+    .page-wrap { max-width: 900px; margin: 0 auto; padding: 64px 24px 100px; }
+
+    .page-header { margin-bottom: 56px; border-bottom: 1px solid var(--border); padding-bottom: 32px; }
+    .page-header .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid rgba(200,149,106,0.2);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .page-header h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -.02em; margin-bottom: 12px; }
+    .page-header .meta { font-size: 14px; color: var(--text-dim); }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 52px;
+    }
+    .toc h3 { font-size: 14px; font-weight: 700; color: var(--text-sub); letter-spacing: .05em; margin-bottom: 14px; text-transform: uppercase; }
+    .toc ol { padding-right: 20px; }
+    .toc li { font-size: 15px; margin-bottom: 8px; }
+    .toc a { color: var(--text-sub); }
+    .toc a:hover { color: var(--text); text-decoration: none; }
+
+    .section { margin-bottom: 52px; }
+    .section h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 80px;
+    }
+    .section h3 { font-size: 17px; font-weight: 700; margin: 24px 0 10px; color: var(--accent); }
+    .section p  { font-size: 15px; color: var(--text-sub); margin-bottom: 14px; line-height: 1.8; }
+    .section ul, .section ol { padding-right: 22px; margin-bottom: 14px; }
+    .section li { font-size: 15px; color: var(--text-sub); margin-bottom: 8px; line-height: 1.75; }
+
+    .highlight-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+    .warning-box {
+      background: rgba(255,59,48,0.06);
+      border: 1px solid rgba(255,59,48,0.15);
+      border-right: 3px solid #ff3b30;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 12px;
+    }
+    .contact-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+    .contact-row { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text-sub); margin-bottom: 10px; }
+    .contact-icon { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    footer a { color: var(--text-sub); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <img src="appicon.jpg" alt="آنس" class="logo-icon" />
+        <img src="logo.png" alt="آنس" class="logo-wordmark" />
+      </a>
+      <a href="index.html" class="back-link">← العودة للرئيسية</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="page-header">
+      <div class="tag">قانوني</div>
+      <h1>شروط الاستخدام</h1>
+      <p class="meta">آخر تحديث: يونيو 2026 · سارية المفعول عند الإطلاق</p>
+    </div>
+
+    <div class="toc">
+      <h3>محتويات الشروط</h3>
+      <ol>
+        <li><a href="#acceptance">القبول والموافقة</a></li>
+        <li><a href="#eligibility">أهلية الاستخدام</a></li>
+        <li><a href="#account">الحساب والمسؤولية</a></li>
+        <li><a href="#usage">استخدام التطبيق</a></li>
+        <li><a href="#events">الفعاليات والحجوزات</a></li>
+        <li><a href="#payments">الدفع والأسعار</a></li>
+        <li><a href="#cancellation">الإلغاء والاسترداد</a></li>
+        <li><a href="#conduct">قواعد السلوك</a></li>
+        <li><a href="#content">المحتوى الذي تنشره</a></li>
+        <li><a href="#venues">الملاعب والشركاء</a></li>
+        <li><a href="#liability">حدود المسؤولية</a></li>
+        <li><a href="#termination">إنهاء الحساب</a></li>
+        <li><a href="#law">القانون الواجب التطبيق</a></li>
+        <li><a href="#contact">التواصل معنا</a></li>
+      </ol>
+    </div>
+
+    <div class="section" id="acceptance">
+      <h2>١. القبول والموافقة</h2>
+      <p>مرحباً بك في <strong>آنس</strong>، تطبيق iPhone الذي يتيح لك ممارسة الأنشطة مع أشخاص جدد يشاركونك نفس الاهتمامات، تديره شركة <strong>LSquared</strong>. بتسجيل حساب أو استخدام التطبيق بأي شكل، فأنت تقر بقراءتك لهذه الشروط وموافقتك الكاملة على الالتزام بها.</p>
+      <div class="highlight-box">
+        تُشكّل هذه الشروط اتفاقية قانونية ملزمة بينك وبين شركة LSquared. إن لم توافق على أي بند منها، يُرجى عدم استخدام التطبيق.
+      </div>
+    </div>
+
+    <div class="section" id="eligibility">
+      <h2>٢. أهلية الاستخدام</h2>
+      <p>للتسجيل في آنس يجب أن:</p>
+      <ul>
+        <li>يكون عمرك <strong>13 عاماً أو أكثر</strong></li>
+        <li>تكون مقيماً في المملكة العربية السعودية أو تستخدم التطبيق على أراضيها</li>
+        <li>تمتلك أهلية قانونية لإبرام عقود ملزمة وفق نظام المملكة العربية السعودية</li>
+        <li>لا يكون حسابك قد سبق إلغاؤه من قِبلنا بسبب مخالفة هذه الشروط</li>
+      </ul>
+      <p>المستخدمون دون سن 18 عاماً يقرّون بحصولهم على إذن من وليّ الأمر لاستخدام التطبيق.</p>
+    </div>
+
+    <div class="section" id="account">
+      <h2>٣. الحساب والمسؤولية</h2>
+      <p>أنت مسؤول مسؤولية كاملة عن:</p>
+      <ul>
+        <li>الحفاظ على سرية بيانات تسجيل الدخول (البريد الإلكتروني وكلمة المرور)</li>
+        <li>جميع الأنشطة والإجراءات التي تتم من خلال حسابك</li>
+        <li>صحة المعلومات التي تُدخلها عند التسجيل وتحديثها عند تغيّرها</li>
+        <li>إخطارنا فوراً عند اشتباهك باختراق حسابك على <a href="mailto:contact@lsquared.sa">contact@lsquared.sa</a></li>
+      </ul>
+      <div class="warning-box">
+        يُحظر مشاركة حسابك مع الآخرين أو إنشاء حسابات متعددة لنفس الشخص.
+      </div>
+    </div>
+
+    <div class="section" id="usage">
+      <h2>٤. استخدام التطبيق</h2>
+      <p>يُمنح لك ترخيص شخصي وغير قابل للنقل وغير حصري لاستخدام تطبيق آنس للأغراض المشروعة المنصوص عليها في هذه الشروط.</p>
+      <h3>يُحظر عليك:</h3>
+      <ul>
+        <li>نسخ التطبيق أو عكس هندسته أو استخدام كوده المصدري</li>
+        <li>استخدام روبوتات أو أدوات آلية للوصول إلى التطبيق أو بياناته</li>
+        <li>محاولة اختراق أنظمة الأمان أو تعطيل الخدمة</li>
+        <li>إنشاء فعاليات وهمية أو إساءة استخدام نظام الحجز</li>
+        <li>استخدام التطبيق لأغراض تجارية أو إعلانية غير مرخصة</li>
+      </ul>
+    </div>
+
+    <div class="section" id="events">
+      <h2>٥. الفعاليات والحجوزات</h2>
+
+      <h3>إنشاء الفعاليات</h3>
+      <p>حين تُنشئ فعالية على آنس، فأنت تتعهد بأن:</p>
+      <ul>
+        <li>معلومات الفعالية دقيقة وصادقة (النشاط، المكان، الوقت، العدد)</li>
+        <li>ستلتزم بالفعالية وتُبلّغ المشاركين في حالة الإلغاء المسبق</li>
+        <li>لديك الصلاحية لحجز المكان المحدد أو اخترت مكاناً مُعتمداً في التطبيق</li>
+      </ul>
+
+      <h3>الانضمام للفعاليات</h3>
+      <ul>
+        <li>الانضمام للفعالية التزام من جانبك بالحضور في الموعد المحدد</li>
+        <li>الانسحاب المتكرر دون إشعار مسبق قد يؤثر على تقييمك في التطبيق</li>
+        <li>احترام الشروط التي وضعها منشئ الفعالية (التفضيلات المحددة، العدد الأقصى)</li>
+      </ul>
+
+      <h3>حجز الأماكن</h3>
+      <ul>
+        <li>الحجز يُرسل كطلب — التأكيد متوقف على موافقة صاحب المكان</li>
+        <li>لا تُستحق أي رسوم إلا بعد تأكيد الحجز من صاحب المكان</li>
+        <li>الأسعار قد تختلف بناءً على الوقت واليوم حسب سياسة كل مكان</li>
+      </ul>
+    </div>
+
+    <div class="section" id="payments">
+      <h2>٦. الدفع والأسعار</h2>
+      <p>جميع المبالغ المعروضة بالريال السعودي (رس) شاملة لضريبة القيمة المضافة ما لم يُذكر خلاف ذلك.</p>
+      <ul>
+        <li>يتم الدفع عبر وسائل الدفع الإلكترونية المتاحة في التطبيق</li>
+        <li>في الأنشطة بـ"سعر الملعب"، تُقسَّم تكلفة الحجز بالتساوي بين المشاركين</li>
+        <li>في الأنشطة بـ"سعر الفرد"، يدفع كل مشارك سعراً ثابتاً بصرف النظر عن العدد الكلي</li>
+        <li>رسوم المعالجة إن وُجدت ستُعرض بوضوح قبل التأكيد</li>
+      </ul>
+    </div>
+
+    <div class="section" id="cancellation">
+      <h2>٧. الإلغاء والاسترداد</h2>
+
+      <h3>إلغاء الفعاليات من قِبل المنشئ</h3>
+      <ul>
+        <li>إلغاء قبل 24 ساعة من الموعد: استرداد كامل للمشاركين</li>
+        <li>إلغاء خلال أقل من 24 ساعة: قد يطبق رسم إلغاء محدد في التطبيق</li>
+      </ul>
+
+      <h3>رفض الحجز من صاحب المكان</h3>
+      <ul>
+        <li>في حالة رفض الملعب أو المكان لطلب الحجز، لن يُخصم أي مبلغ</li>
+        <li>يمكنك اختيار ملعب بديل أو إلغاء الفعالية دون أي تكلفة</li>
+      </ul>
+
+      <h3>انسحاب المشارك</h3>
+      <ul>
+        <li>الانسحاب قبل 12 ساعة من الفعالية: استرداد كامل للرسوم المدفوعة</li>
+        <li>الانسحاب في أقل من 12 ساعة: قد لا يُستردّ المبلغ إن كانت الفعالية قد اكتمل حجزها</li>
+      </ul>
+
+      <div class="highlight-box">
+        سياسة الاسترداد النهائية ستُحدَّد عند إطلاق التطبيق رسمياً وقد تختلف حسب نوع الفعالية.
+      </div>
+    </div>
+
+    <div class="section" id="conduct">
+      <h2>٨. قواعد السلوك</h2>
+      <p>يلتزم جميع مستخدمي آنس بمعايير الاحترام والسلوك اللائق. يُحظر تحديداً:</p>
+      <ul>
+        <li>التحرش أو الإساءة أو التنمر بأي شكل داخل شات الفعاليات</li>
+        <li>نشر محتوى مسيء أو غير لائق أو يمس الآداب العامة</li>
+        <li>التمييز ضد المشاركين بناءً على الجنس أو الجنسية أو الدين</li>
+        <li>ادعاء هوية مزيفة أو انتحال شخصية شخص آخر</li>
+        <li>استخدام التطبيق لأغراض غير مشروعة أو مخالفة للأنظمة السعودية</li>
+        <li>نشر بيانات شخصية لمستخدمين آخرين دون موافقتهم</li>
+      </ul>
+      <div class="warning-box">
+        نحتفظ بالحق في تعليق أو إلغاء أي حساب يخالف هذه القواعد فوراً وبدون إشعار مسبق.
+      </div>
+    </div>
+
+    <div class="section" id="content">
+      <h2>٩. المحتوى الذي تنشره</h2>
+      <p>أي محتوى تنشره على آنس (صور، نصوص، رسائل شات) يظل ملكاً لك. بنشره، فأنت تمنحنا ترخيصاً غير حصري لاستخدامه وعرضه ضمن الخدمة.</p>
+      <p>أنت وحدك مسؤول عن المحتوى الذي تنشره. يُحظر نشر محتوى:</p>
+      <ul>
+        <li>مخالف للأنظمة والقوانين السارية في المملكة العربية السعودية</li>
+        <li>ينتهك حقوق الملكية الفكرية لأطراف أخرى</li>
+        <li>يحتوي على فيروسات أو برامج ضارة</li>
+        <li>يُروّج لخدمات أو منتجات خارج آنس (إعلانات غير مرخصة)</li>
+      </ul>
+    </div>
+
+    <div class="section" id="venues">
+      <h2>١٠. الأماكن والشركاء</h2>
+      <p>الأماكن المدرجة في آنس — سواء كانت ملاعب أو مراكز أو فضاءات إبداعية — هي جهات مستقلة وليست مملوكة لـ LSquared. آنس يعمل كوسيط لتسهيل عملية الحجز فقط.</p>
+      <ul>
+        <li>لا نتحمل مسؤولية أي خلاف ينشأ بينك وبين صاحب المكان</li>
+        <li>جودة الخدمة وشروط الاستخدام الخاصة بكل مكان تحددها إدارته</li>
+        <li>أصحاب الأماكن ملزمون بالمعايير التي وضعناها للانضمام للمنصة</li>
+        <li>للإبلاغ عن مكان يخالف معاييرنا، تواصل معنا عبر <a href="mailto:contact@lsquared.sa">contact@lsquared.sa</a></li>
+      </ul>
+    </div>
+
+    <div class="section" id="liability">
+      <h2>١١. حدود المسؤولية</h2>
+      <p>تُقدَّم خدمة آنس "كما هي" دون أي ضمان صريح أو ضمني. بالقدر الذي يسمح به النظام السعودي:</p>
+      <ul>
+        <li>لا تتحمل LSquared مسؤولية الأضرار غير المباشرة أو التبعية الناجمة عن استخدام التطبيق</li>
+        <li>مسؤوليتنا الإجمالية تجاهك لا تتجاوز المبالغ التي دفعتها لنا خلال الأشهر الثلاثة السابقة</li>
+        <li>لا نتحمل مسؤولية الأضرار الجسدية الناجمة عن الأنشطة الرياضية أو الاجتماعية التي تنظمها على المنصة</li>
+        <li>لا نضمن توافر الخدمة على مدار الساعة ونحتفظ بحق الصيانة المجدولة</li>
+      </ul>
+    </div>
+
+    <div class="section" id="termination">
+      <h2>١٢. إنهاء الحساب</h2>
+
+      <h3>من قِبلك</h3>
+      <p>يمكنك حذف حسابك في أي وقت من داخل التطبيق. يُرجى تسوية أي حجوزات أو رسوم معلقة قبل الحذف.</p>
+
+      <h3>من قِبلنا</h3>
+      <p>نحتفظ بالحق في تعليق حسابك أو إلغائه في الحالات التالية:</p>
+      <ul>
+        <li>مخالفة شروط الاستخدام أو سياسة الخصوصية</li>
+        <li>النشاط الاحتيالي أو المشبوه</li>
+        <li>عدم الدفع أو استرداد المبالغ بشكل متكرر</li>
+        <li>أي نشاط ضار بالمستخدمين الآخرين أو بسلامة المنصة</li>
+      </ul>
+      <p>في حالات المخالفات الجسيمة، يحق لنا الإلغاء الفوري دون إشعار مسبق.</p>
+    </div>
+
+    <div class="section" id="law">
+      <h2>١٣. القانون الواجب التطبيق</h2>
+      <p>تخضع هذه الشروط وتُفسَّر وفقاً لأنظمة المملكة العربية السعودية. أي نزاع ينشأ بموجبها يختص بالفصل فيه القضاء السعودي.</p>
+      <p>نسعى دائماً لحل النزاعات بشكل ودي. في حالة أي خلاف، تواصل معنا أولاً على <a href="mailto:contact@lsquared.sa">contact@lsquared.sa</a> قبل اللجوء إلى أي إجراءات قانونية.</p>
+    </div>
+
+    <div class="section" id="contact">
+      <h2>١٤. التواصل معنا</h2>
+      <p>لأي استفسار حول هذه الشروط أو خدماتنا، يسعدنا التواصل معك:</p>
+      <div class="contact-card">
+        <h4>فريق الدعم — LSquared</h4>
+        <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:contact@lsquared.sa">contact@lsquared.sa</a></div>
+        <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.lsquared.sa" target="_blank" rel="noopener">www.lsquared.sa</a></div>
+        <div class="contact-row"><span class="contact-icon">𝕏</span><a href="https://twitter.com/lsquared_sa" target="_blank" rel="noopener">@lsquared_sa</a></div>
+        <div class="contact-row"><span class="contact-icon">📸</span><a href="https://www.instagram.com/lsquared.sa/" target="_blank" rel="noopener">@lsquared.sa</a></div>
+        <div class="contact-row"><span class="contact-icon">🎵</span><a href="https://www.tiktok.com/@lsquared.sa" target="_blank" rel="noopener">@lsquared.sa</a></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;"><img src="appicon.jpg" style="width:18px;height:18px;border-radius:5px;object-fit:cover;" alt="آنس"/></a> آنس · <a href="https://www.lsquared.sa" target="_blank" rel="noopener">LSquared</a> · جميع الحقوق محفوظة &nbsp;|&nbsp; <a href="index.html">الرئيسية</a> &nbsp;|&nbsp; <a href="privacy.html">سياسة الخصوصية</a></p>
+  </footer>
+</body>
+</html>
