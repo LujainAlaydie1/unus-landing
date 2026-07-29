@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unes.lsquared.sa/sitemap.xml
